@@ -1,0 +1,55 @@
+---
+- name: Verify WireGuard
+  hosts: coolify_vps
+  become: true
+  gather_facts: false
+
+  tasks:
+    - name: Read WireGuard interface status
+      ansible.builtin.command:
+        argv:
+          - wg
+          - show
+          - "{{ wireguard_interface }}"
+      register: wireguard_status
+      changed_when: false
+
+    - name: Show WireGuard status
+      ansible.builtin.debug:
+        var: wireguard_status.stdout_lines
+
+    - name: Read WireGuard IPv4 address
+      ansible.builtin.command:
+        argv:
+          - ip
+          - -4
+          - address
+          - show
+          - dev
+          - "{{ wireguard_interface }}"
+      register: wireguard_address_status
+      changed_when: false
+
+    - name: Show WireGuard IPv4 address
+      ansible.builtin.debug:
+        var: wireguard_address_status.stdout_lines
+
+    - name: Test VPN route to the home network
+      ansible.builtin.command:
+        argv:
+          - ping
+          - -c
+          - "3"
+          - -W
+          - "2"
+          - "{{ wireguard_healthcheck_ip }}"
+      register: wireguard_ping
+      changed_when: false
+      when: wireguard_healthcheck_ip | length > 0
+
+    - name: Show VPN ping result
+      ansible.builtin.debug:
+        var: wireguard_ping.stdout_lines
+      when:
+        - wireguard_healthcheck_ip | length > 0
+        - wireguard_ping is defined

@@ -1,0 +1,20 @@
+# Managed by Ansible. Manual changes are overwritten.
+
+[Interface]
+Address = {{ wireguard_address }}
+PrivateKey = {{ wireguard_private_key }}
+{% if wireguard_dns_servers | length > 0 %}
+DNS = {{ wireguard_dns_servers | join(', ') }}
+{% endif %}
+{% if wireguard_mtu is not none %}
+MTU = {{ wireguard_mtu }}
+{% endif %}
+
+[Peer]
+PublicKey = {{ wireguard_peer_public_key }}
+{% if wireguard_preshared_key | default('') | length > 0 %}
+PresharedKey = {{ wireguard_preshared_key }}
+{% endif %}
+Endpoint = {{ wireguard_endpoint }}
+AllowedIPs = {{ wireguard_allowed_ips | join(', ') }}
+PersistentKeepalive = {{ wireguard_persistent_keepalive }}

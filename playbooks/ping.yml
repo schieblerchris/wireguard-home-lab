@@ -1,0 +1,8 @@
+---
+- name: Test SSH connectivity
+  hosts: coolify_vps
+  gather_facts: false
+
+  tasks:
+    - name: Ping managed host
+      ansible.builtin.ping:

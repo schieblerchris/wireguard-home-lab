@@ -1,0 +1,32 @@
+---
+vault_ansible_host_hosts:
+  vps1: "REPLACE_WITH_VPS1_HOST"
+  vps2: "REPLACE_WITH_VPS2_HOST"
+
+vault_ansible_host_users:
+  vps1: "REPLACE_WITH_VPS1_USER"
+  vps2: "REPLACE_WITH_VPS2_USER"
+
+vault_wireguard_addresses:
+  vps1: "REPLACE_WITH_VPS1_WIREGUARD_ADDRESS/32"
+  vps2: "REPLACE_WITH_VPS2_WIREGUARD_ADDRESS/32"
+
+vault_wireguard_private_keys:
+  vps1: "REPLACE_WITH_VPS1_PRIVATE_KEY"
+  vps2: "REPLACE_WITH_VPS2_PRIVATE_KEY"
+
+vault_wireguard_endpoint: "REPLACE_WITH_FRITZBOX_ENDPOINT:51820"
+vault_wireguard_peer_public_key: "REPLACE_WITH_FRITZBOX_PUBLIC_KEY"
+
+# Optional. Set to an address reachable through WireGuard, or leave empty.
+vault_wireguard_healthcheck_ip: ""
+
+# Replace the documentation networks with the networks from the WireGuard endpoint.
+vault_wireguard_allowed_ips:
+  - "192.0.2.0/24"
+  - "198.51.100.0/24"
+
+# Optional.
+vault_wireguard_preshared_keys:
+  vps1: ""
+  vps2: ""

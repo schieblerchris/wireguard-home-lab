@@ -1,0 +1,36 @@
+---
+# The Linux WireGuard interface.
+wireguard_interface: wg0
+
+# The public WireGuard endpoint address.
+# Replace the example value with the address from the endpoint configuration.
+wireguard_endpoint: "{{ vault_wireguard_endpoint }}"
+
+# The public WireGuard key of the central endpoint.
+wireguard_peer_public_key: "{{ vault_wireguard_peer_public_key }}"
+
+# Networks that each VPS sends through the central WireGuard peer.
+# Configure these values in the encrypted Vault for the target network.
+wireguard_allowed_ips: "{{ vault_wireguard_allowed_ips }}"
+
+# Keep the NAT mapping active.
+wireguard_persistent_keepalive: 25
+
+# Optional DNS servers for the WireGuard interface.
+wireguard_dns_servers: []
+
+# Optional MTU. Use null to keep the WireGuard default.
+wireguard_mtu: null
+
+# Test target in the home network.
+# Set an empty string to disable the ping test.
+wireguard_healthcheck_ip: "{{ vault_wireguard_healthcheck_ip | default('') }}"
+
+# Docker must not be restarted automatically by default.
+wireguard_docker_dependency_enabled: false
+wireguard_restart_docker_when_dependency_changes: false
+
+# Packages used by the role.
+wireguard_packages:
+  - wireguard
+  - wireguard-tools

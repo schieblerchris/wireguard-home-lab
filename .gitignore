@@ -1,0 +1,11 @@
+inventory/production/group_vars/all/vault.yml
+*.retry
+*.key
+.vault-password
+.idea/
+.vscode/
+__pycache__/
+inventory/production/keys/
+# Keep legacy repository-root key directories private while migrating to the
+# inventory-local path.
+keys/

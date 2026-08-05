@@ -1,0 +1,8 @@
+.git/
+.gitignore
+keys/
+inventory/production/group_vars/all/vault.yml
+*.retry
+*.key
+.vault-password
+__pycache__/
